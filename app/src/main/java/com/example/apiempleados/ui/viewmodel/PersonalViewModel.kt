@@ -17,6 +17,9 @@ class PersonalViewModel : ViewModel() {
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading
 
+    private val _mensaje = MutableStateFlow<String?>(null)
+    val mensaje: StateFlow<String?> = _mensaje
+
     init {
         cargarPersonas()
     }
@@ -37,9 +40,11 @@ class PersonalViewModel : ViewModel() {
 
             if(persona.id==0){
                 api.createPersona(persona)
+                _mensaje.value = "Persona registrada correctamente"
             }
             else{
                 api.updatePersona(persona.id, persona)
+                _mensaje.value = "Persona actualizada correctamente"
             }
             cargarPersonas()
             _isLoading.value=false
@@ -52,8 +57,14 @@ class PersonalViewModel : ViewModel() {
             _isLoading.value=true
 
             api.deletePersona(id)
+            _mensaje.value = "Persona eliminada correctamente"
+
             cargarPersonas()
             _isLoading.value=false
         }
+    }
+
+    fun mensajeMostrado(){
+        _mensaje.value = null
     }
 }
